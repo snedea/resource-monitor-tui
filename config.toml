@@ -1,0 +1,19 @@
+# Resource Monitor TUI Configuration
+
+[monitor]
+# Refresh rate in seconds
+refresh_rate = 1.0
+
+# Number of historical data points to retain
+history_length = 60
+
+# Color thresholds (percentage)
+color_threshold_warning = 60.0
+color_threshold_critical = 85.0
+
+# Widget visibility
+show_gpu = true
+show_temperature = true
+
+# Process table settings
+process_limit = 20

@@ -1,0 +1,35 @@
+[project]
+name = "resource-monitor-tui"
+version = "1.0.0"
+description = "Comprehensive system resource monitoring TUI application"
+authors = [{name = "Context Foundry", email = "noreply@anthropic.com"}]
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = [
+    "textual>=0.47.0",
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+gpu = ["nvidia-ml-py>=12.0.0"]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.11.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.scripts]
+resource-monitor = "resource_monitor.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
